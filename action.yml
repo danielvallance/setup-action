@@ -127,7 +127,7 @@ runs:
             exit 1
           fi
           binary_path="${match}"
-        done < <(find "${extract_dir}" -type f -name unikraft -perm /111)
+        done < <(find "${extract_dir}" -type f -name unikraft -perm -u+x)
         if [[ -z "${binary_path}" ]]; then
           echo "unikraft binary not found in ${ARCHIVE}" >&2
           exit 1
